@@ -11,7 +11,7 @@
 # Every input is pinned by digest so a rebuild is reproducible and Renovate can
 # open a bump pull request for each one.
 
-FROM php:8.5-cli@sha256:dbf32b33595283b79fd1a37ebc1614bdf1b83d3750daad9a57d67dbb9b96ec16
+FROM php:8.5-cli@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618
 
 # One apt transaction: the index can never go stale relative to the installs
 # below it, which is what the previous ~20 separate `apt install` layers risked.
@@ -65,7 +65,7 @@ RUN docker-php-ext-configure gd --with-jpeg --with-webp \
 #
 # Installed with PIE, PECL's official successor: php:8.6-cli and later no longer ship
 # pecl/pear at all. PIE only builds the extension; `docker-php-ext-enable` still writes the ini.
-COPY --from=ghcr.io/php/pie:bin@sha256:157bf7afa33c668c3e763fdeb5fe5bb5248e5189976a438c0eab21a494edb6ff /pie /usr/local/bin/pie
+COPY --from=ghcr.io/php/pie:bin@sha256:427708c845717f453695a1f990fdf4a28ce835a0f6902307bf9c88c53d453f72 /pie /usr/local/bin/pie
 RUN pie install --no-interaction pecl/pcov \
     && docker-php-ext-enable pcov \
     && rm -rf /tmp/pie* ~/.pie ~/.cache
@@ -76,7 +76,7 @@ RUN { \
         echo 'pcov.directory = app'; \
     } > "$PHP_INI_DIR/conf.d/grawgo-ci.ini"
 
-COPY --from=composer:2@sha256:cd3a90dc5624c59a2f9ddf80dad08569f06416db31de519024f249d63bca554b /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 /usr/bin/composer /usr/local/bin/composer
 
 COPY --from=oven/bun:1@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
