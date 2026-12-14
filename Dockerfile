@@ -65,7 +65,7 @@ RUN docker-php-ext-configure gd --with-jpeg --with-webp \
 #
 # Installed with PIE, PECL's official successor: php:8.6-cli and later no longer ship
 # pecl/pear at all. PIE only builds the extension; `docker-php-ext-enable` still writes the ini.
-COPY --from=ghcr.io/php/pie:bin@sha256:427708c845717f453695a1f990fdf4a28ce835a0f6902307bf9c88c53d453f72 /pie /usr/local/bin/pie
+COPY --from=ghcr.io/php/pie:bin@sha256:3a8be3fee63817d115da9035fa99a44b468d547b3c5ad3849cb30d06e74b8e39 /pie /usr/local/bin/pie
 RUN pie install --no-interaction pecl/pcov \
     && docker-php-ext-enable pcov \
     && rm -rf /tmp/pie* ~/.pie ~/.cache
@@ -76,7 +76,7 @@ RUN { \
         echo 'pcov.directory = app'; \
     } > "$PHP_INI_DIR/conf.d/grawgo-ci.ini"
 
-COPY --from=composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f /usr/bin/composer /usr/local/bin/composer
 
 COPY --from=oven/bun:1@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
